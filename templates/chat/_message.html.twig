@@ -1,0 +1,50 @@
+<div id="message-{{ message.id }}"
+     class="d-flex mb-3 {{ isMine ? 'justify-content-end' : 'justify-content-start' }} align-items-end px-2 px-md-0"
+     {% if isMine %}data-mine="true"{% endif %}
+    {% if isLastConversationMessage %}data-is-last="true"{% endif %}>
+
+    {% set type = message.author.getType() %}
+    {% if type == 'Famille' %}
+        {% set typeText = 'Famille' %}
+    {% elseif type == 'International' %}
+        {% set typeText = 'Étudiant International' %}
+    {% elseif type == 'Local' or type == 'Etudiant' %}
+        {% set typeText = 'Étudiant Local' %}
+    {% else %}
+        {% set typeText = 'Utilisateur' %}
+    {% endif %}
+
+    {% if not isMine %}
+        <div class="me-2 d-flex align-items-end">
+            {{ include('profil/_avatar.html.twig', {user: message.author, size: 45, class: '', border: false}) }}
+        </div>
+    {% endif %}
+
+    <div class="p-3 rounded-4 shadow-sm
+        {{ isMine ? 'bg-primary text-white rounded-end' : 'bg-light text-dark rounded-start' }}"
+         style="max-width: 85%;width: fit-content; word-wrap: break-word;">
+
+        {% if not isMine %}
+            <div class="fw-semibold small mb-1 opacity-75" style="font-size: 0.8rem;">
+                {{ typeText }} · {{ message.author.login }}
+            </div>
+        {% endif %}
+
+        <div class="mb-2" style="font-size: 0.95rem; line-height: 0.75rem;">{{ message.contenu }}</div>
+
+        <div class="text-end small opacity-50" style="font-size: 0.75rem;">
+            {{ message.dateEnvoi|date('H:i') }}
+        </div>
+
+        {# Statut uniquement pour le dernier message de la conversation envoyé par l'expéditeur #}
+        {% if isMine and isLastConversationMessage %}
+            <div class="text-end small status-read" data-status-for="{{ message.id }}" style="font-size: 0.7rem;">
+                {% if message.isRead %}
+                    Vu à {{ message.readAt ? message.readAt|date('H:i') : '...' }}
+                {% else %}
+                    Envoyé
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</div>

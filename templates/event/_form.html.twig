@@ -1,0 +1,78 @@
+<div class="container-xl my-5">
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-xl-10">
+
+            <div class="card shadow-lg border-0">
+
+                <div class="card-header bg-primary text-white py-4">
+                    <h2 class="mb-0 fw-bold">{{ title }}</h2>
+                </div>
+
+                <div class="card-body p-5">
+                    {{ form_start(form) }}
+
+                    <div class="mb-4">
+                        <label class="fw-bold fs-4 d-block mb-2">
+                            <i class="fa-regular fa-file-lines me-2"></i>
+                            Description
+                        </label>
+                        {{ form_widget(form.descEv, {attr: {class: 'form-control form-control-lg'}}) }}
+                        {{ form_errors(form.descEv) }}
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="fw-bold fs-4 d-block mb-2">
+                            <i class="fa-solid fa-location-dot me-2"></i>
+                            Adresse
+                        </label>
+                        {{ form_widget(form.adrEv, {attr: {class: 'form-control form-control-lg'}}) }}
+                        {{ form_errors(form.adrEv) }}
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label class="fw-bold fs-4 d-block mb-2">
+                                <i class="fa-solid fa-city me-2"></i>
+                                Ville
+                            </label>
+                            {{ form_widget(form.villeEv, {attr: {class: 'form-control form-control-lg'}}) }}
+                            {{ form_errors(form.villeEv) }}
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <label class="fw-bold fs-4 d-block mb-2">
+                                <i class="fa-solid fa-envelope me-2"></i>
+                                Code postal
+                            </label>
+                            {{ form_widget(form.cpEv, {attr: {class: 'form-control form-control-lg'}}) }}
+                            {{ form_errors(form.cpEv) }}
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="fw-bold fs-4 d-block mb-2">
+                            <i class="fa-regular fa-calendar-days me-2"></i>
+                            Date et heure
+                        </label>
+                        {{ form_widget(form.dateEv, {attr: {class: 'form-control form-control-lg'}}) }}
+                        {{ form_errors(form.dateEv) }}
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a href="{{ path('app_event') }}" class="btn btn-outline-secondary btn-lg">
+                            Retour
+                        </a>
+
+                        <button class="btn btn-success btn-lg px-5">
+                            {{ button_label|default('Valider') }}
+                        </button>
+                    </div>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

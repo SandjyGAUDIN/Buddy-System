@@ -1,0 +1,72 @@
+{% block main %}
+    <h2>1. Données collectées : </h2>
+    <p>Dans le cadre de l’utilisation du Buddy System, les données suivantes peuvent être collectées :</p>
+    <ul>
+        <li>Informations d'identification (prénom, nom, mail),</li>
+        <li>Profil utilisateur (statut, pays, description),</li>
+        <li>Messages échangés via la messagerie,</li>
+        <li>Données liées aux événements et sorties.</li>
+    </ul>
+    <hr class="mt-2">
+
+    <h2>2. Finalité du traitement : </h2>
+    <p>Les données personnelles sont collectées afin de : </p>
+    <ul>
+        <li>Permettre la création et la gestion des comptes utilisateurs,</li>
+        <li>Faciliter la mise en relation entre membres,</li>
+        <li>Assurer le bon fonctionnement de la messagerie,</li>
+        <li>Organiser les événements et sorties,</li>
+        <li>Garantir la sécurité et la modération de la plateforme.</li>
+    </ul>
+    <hr class="mt-2">
+
+    <h2>3. Base légale : </h2>
+    <p>Le traitement des données repose sur : </p>
+    <ul>
+        <li>Le consentement de l’utilisateur,</li>
+        <li>L’exécution du service proposé,</li>
+        <li>L’intérêt légitime de la plateforme (sécurité, amélioration du service).</li>
+    </ul>
+    <hr class="mt-2">
+
+    <h2>4. Conservation des données : </h2>
+    <p>Les données sont conservées pendant la durée d’utilisation du compte.</p>
+    <p>L’utilisateur peut demander la suppression de son compte et de ses données à tout moment.</p>
+    <hr class="mt-2">
+
+    <h2>5. Partage des données : </h2>
+    <p>Les données personnelles ne sont ni vendues ni cédées à des tiers.</p>
+    <p>Elles peuvent être accessibles uniquement aux personnes habilitées à assurer le fonctionnement du service.</p>
+    <hr class="mt-2">
+
+    <h2>6. Droits des utilisateurs : </h2>
+    <p>Conformément au RGPD, chaque utilisateur dispose des droits suivants :</p>
+    <ul>
+        <li>Droit d'accès,</li>
+        <li>Droit de rectification,</li>
+        <li>Droit à l'effacement,</li>
+        <li>Droit à la limitation du traitement.</li>
+    </ul>
+    <p>Toute demande peut être adressée via le formulaire de contact du site.</p>
+    <hr class="mt-2">
+
+    <h2>7. Sécurité : </h2>
+    <p>Le Buddy System met en œuvre des mesures techniques et organisationnelles raisonnables afin de protéger les données personnelles contre tout accès non autorisé.</p>
+    <hr class="mt-2">
+
+    <h2>8. Modification de la politique : </h2>
+    <p>La présente politique de confidentialité peut être modifiée à tout moment.</p>
+    <p>Les utilisateurs seront informés de toute modification substantielle.</p>
+
+    <hr class="mt-2">
+
+    <div class="d-flex justify-content-end">
+    <span class="text-muted small">
+        Dernière mise à jour :
+        <time datetime="{{ confidentialite_updated_at|date('Y-m-d') }}">
+            {{ confidentialite_updated_at|date('d/m/Y') }}
+        </time>
+    </span>
+    </div>
+{% endblock %}
+

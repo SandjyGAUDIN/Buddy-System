@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Organiser une sortie{% endblock %}
+
+{% block main %}
+    {{ include('sortie/_form.html.twig', {
+        title: 'Organiser une nouvelle sortie',
+        button_label: 'Publier la sortie',
+    }) }}
+{% endblock %}

@@ -1,0 +1,39 @@
+{% block main %}
+    <h2>Éditeur du site : </h2>
+    <p>Nom du site : Buddy System.</p>
+    <p>Statut : Projet étudiant.</p>
+    <p>Responsable de la publication : Sandjy GAUDIN </p>
+    <p>Contact : sandjy.gaudin@etudiant.univ-reims.fr</p>
+    <br/>
+
+    <h2>Hébergement : </h2>
+    <p>Hébergeur : URCA (Université de Reims Champagne Ardenne).</p>
+    <p>Adresse : Chem. des Rouliers, 51100 Reims.</p>
+    <br/>
+
+    <h2>Accès au site : </h2>
+    <p>Le site Buddy System est accessible gratuitement à tout utilisateur disposant d’un accès à Internet.</p>
+    <p>L’éditeur s’efforce d’assurer l’accessibilité du site à tout moment mais ne saurait être tenu responsable d’interruptions, de dysfonctionnements ou de dommages liés à l’utilisation du site.</p>
+    <br/>
+
+    <h2>Responsabilité : </h2>
+    <p>Le Buddy System agit comme intermédiaire technique permettant la mise en relation entre utilisateurs.</p>
+    <p>L’éditeur ne saurait être tenu responsable des échanges, rencontres, événements ou sorties organisés entre utilisateurs, ceux-ci ayant lieu sous la responsabilité exclusive de leurs organisateurs et participants.</p>
+    <br/>
+
+    <h2>Propriété Intellectuelle : </h2>
+    <p>L’ensemble des contenus présents sur le site (textes, logos, graphismes, fonctionnalités) est protégé par le droit de la propriété intellectuelle.</p>
+    <p>Toute reproduction ou représentation, totale ou partielle, sans autorisation préalable est interdite.</p>
+
+    <hr class="mt-2">
+
+    <div class="d-flex justify-content-end">
+    <span class="text-muted small">
+        Dernière mise à jour :
+        <time datetime="{{ mentionlegal_updated_at|date('Y-m-d') }}">
+            {{ mentionlegal_updated_at|date('d/m/Y') }}
+        </time>
+    </span>
+    </div>
+{% endblock %}
+

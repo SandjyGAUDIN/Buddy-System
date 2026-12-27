@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Profil de {{ app.user.login }}{% endblock %}
+
+{% block main %}
+    {{ include('profil/_profil.html.twig', {user: app.user}) }}
+
+    <!-- Modal pour modifier le profil -->
+    {{ include('profil/_edit.html.twig', {
+        user: app.user,
+        form_action: path('app_profil_edit'),
+        submit_label: 'Enregistrer',
+    }) }}
+{% endblock %}

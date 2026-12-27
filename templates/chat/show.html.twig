@@ -1,0 +1,71 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Messages privés{% endblock %}
+
+{% block main %}
+    <div class="container-fluid d-flex flex-column p-3 mx-auto" style="max-width: 1600px; height: calc(92vh - 100px)">
+        <div class="card shadow rounded-4 rounded-md-4 border-0 d-flex flex-column h-100">
+
+            <div class="card-header bg-primary text-white d-flex align-items-center justify-content-between rounded-top-4 py-2 py-md-3">
+                <span class="badge rounded-pill text-bg-light text-primary me-2 px-3 py-1 shadow-sm">
+                    {{ recipient.login }}
+                </span>
+            </div>
+
+            <!-- Messages -->
+            <div id="messages"
+                 data-controller="chat"
+                 data-chat-target="messages"
+                 class="card-body flex-grow-1 overflow-auto p-4"
+                 style="background-color: #f8f9fa; -webkit-overflow-scrolling: touch;">
+
+                {% set lastDate = null %}
+
+                {% for message in messages %}
+                    {% set messageDate = message.dateEnvoi|date('Y-m-d') %}
+                    {% set today = 'now'|date('Y-m-d') %}
+                    {% set yesterday = '-1 day'|date('Y-m-d') %}
+
+                    {% if lastDate != messageDate %}
+                        <div class="d-flex justify-content-center my-3">
+                            <span class="badge rounded-pill text-bg-light text-muted px-3 py-2 shadow-sm">
+                                {% if messageDate == today %}
+                                    Aujourd’hui
+                                {% elseif messageDate == yesterday %}
+                                    Hier
+                                {% else %}
+                                    {{ message.dateEnvoi|date('l')|capitalize }}
+                                {% endif %}
+                            </span>
+                        </div>
+                        {% set lastDate = messageDate %}
+                    {% endif %}
+
+                    {% include 'chat/_message.html.twig' with {
+                        message: message,
+                        isMine: message.author == app.user,
+                        isLastConversationMessage: message.id == lastConversationMessageId and message.author == app.user,
+                    } %}
+                {% else %}
+                    <div class="text-center text-muted mt-5">
+                        Aucun message pour le moment
+                    </div>
+                {% endfor %}
+            </div>
+
+            {#-- Form --#}
+            <div class="card-footer bg-white p-3 rounded-bottom-4 border-top-0">
+                {{ include('chat/_form.html.twig', {
+                    form: form,
+                    recipient: recipient,
+                }) }}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.chatConfig = {
+            conversationId: {{ conversation.id }}
+        }
+    </script>
+{% endblock %}

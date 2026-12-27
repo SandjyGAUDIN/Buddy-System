@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Sorties Étudiantes{% endblock %}
+
+{% block main %}
+    <div class="container-fluid px-4 px-xxl-6 my-5">
+        <div class="mb-5">
+            {# Vérifie si l'utilisateur n'est PAS une famille (donc c'est un étudiant) pour afficher le bouton #}
+            {% if app.user and app.user.type != 'Famille' %}
+                <a href="{{ path('app_sortie_new') }}" class="btn btn-success btn-lg mt-3">
+                    ✚ Organiser une sortie
+                </a>
+            {% endif %}
+        </div>
+
+        {% if sorties is empty %}
+            <div class="alert alert-info text-center fs-5">
+                Aucune sortie organisée pour le moment. Soyez le premier !
+            </div>
+        {% else %}
+            <div class="d-flex flex-column gap-4">
+                {% for sortie in sorties %}
+                    <div class="card shadow border-0">
+                        <div class="card-body px-5 py-4">
+
+                            <div class="d-flex justify-content-between align-items-start">
+                                <h4 class="fw-bold mb-4">
+                                    {# Affiche le nom de l'étudiant organisateur #}
+                                    Sortie organisée par {{ sortie.etudiant.pnomEtud }} {{ sortie.etudiant.nomEtud }}
+                                </h4>
+                                <span class="badge bg-secondary">{{ sortie.etudiant.formation }}</span>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="text-muted fw-semibold mb-1">📍 Lieu de rendez-vous</div>
+                                <div>
+                                    {{ sortie.adrSortie }}, {{ sortie.cpSortie }} {{ sortie.villeSortie }}
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="text-muted fw-semibold mb-1">📝 Description</div>
+                                <div class="text-secondary">
+                                    {{ sortie.descSortie }}
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="text-muted fw-semibold mb-1">🕒 Date et heure</div>
+                                <div>
+                                    {{ sortie.dateSortie|date('d/m/Y à H:i') }}
+                                </div>
+                            </div>
+
+                            {# Boutons modifier/supprimer visibles SEULEMENT pour le créateur de cette sortie précise #}
+                            {% if app.user and sortie.etudiant == app.user %}
+                                <div class="pt-3 border-top d-flex flex-column gap-2">
+                                    <a href="{{ path('app_sortie_edit', {id: sortie.id}) }}" class="btn btn-outline-warning">
+                                        ✏️ Modifier la sortie
+                                    </a>
+
+                                    <form method="POST" action="{{ path('app_sortie_delete', {id: sortie.id}) }}" onsubmit="return confirm('Voulez-vous vraiment annuler cette sortie ?');">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ sortie.id) }}">
+                                        <button class="btn btn-outline-danger w-100">
+                                            🗑️ Annuler la sortie
+                                        </button>
+                                    </form>
+                                </div>
+                            {% endif %}
+
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

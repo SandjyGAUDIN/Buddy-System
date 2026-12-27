@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>BuddySystem | {{ block('title')|striptags }}</title>
+    <link rel="icon" href="{{ asset('logo.ico') }}" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    {% block stylesheets %}{% endblock %}
+
+    {% block javascripts %}
+        {% block importmap %}{{ importmap('app') }}{% endblock %}
+    {% endblock %}
+</head>
+
+<body
+    class="d-flex flex-column min-vh-100 p-0"
+    style="
+        background: url('{{ asset('wallpaper.png') }}') no-repeat center center fixed;
+        background-size: cover;
+        "
+>
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+
+    <div class="container-fluid">
+        <a class="navbar-brand" href="{{ path('app_home') }}">
+            <img src="{{ asset('logo.ico') }}" alt="Logo de la page" class="logo">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse position-relative" id="navbarSupportedContent">
+            <div class="d-flex w-100 align-items-center">
+
+                <ul class="navbar-nav d-flex justify-content-center align-items-center gap-3 position-absolute start-50 translate-middle-x">
+                    <li class="nav-item">
+                        <a class="btn btn-light d-flex align-items-center gap-2 px-3 py-2 fs-5" href="{{ path('app_inbox') }}">
+                            <i class="fa-brands fa-telegram text-primary fa-sm"></i> Messagerie
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="btn btn-light d-flex align-items-center gap-2 px-3 py-2 fs-5" href="{{ path('app_event') }}">
+                            <i class="fa-regular fa-calendar-check text-success fa-sm"></i> Événements
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="btn btn-light d-flex align-items-center gap-2 px-3 py-2 fs-5" href="{{ path('app_student') }}">
+                            <i class="fa-regular fa-user text-warning fa-sm"></i> Membres
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="btn btn-light d-flex align-items-center gap-2 px-3 py-2 fs-5" href="{{ path('app_sortie_index') }}">
+                            <i class="fa-regular fa-address-book text-info fa-sm"></i> Sorties
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="btn btn-light d-flex align-items-center gap-2 px-3 py-2 fs-5" href="{{ path('app_country') }}">
+                            <i class="fa-regular fa-flag text-danger fa-sm"></i> Pays
+                        </a>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav d-flex align-items-center gap-2 ms-auto">
+                    {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+                        <li class="nav-item">
+                            <a href="{{ path('app_profil') }}"
+                               class="btn btn-success d-flex align-items-center gap-2 px-3 py-1 rounded-pill text-white fw-bold fs-6">
+
+                                {{ include('profil/_avatar.html.twig', { user: app.user, size: 30, border: false }) }}
+
+                                {{ app.user.login }}
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="btn btn-secondary d-flex align-items-center gap-2 px-3 py-1 fs-6" href="{{ path('app_register') }}">
+                                <i class="fa-solid fa-user-plus"></i> Inscription
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="btn btn-primary d-flex align-items-center gap-2 px-3 py-1 fs-6" href="{{ path('app_login') }}">
+                                <i class="fa-solid fa-right-to-bracket"></i> Connexion
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="flex-fill mt-3 mx-lg-3 mb-5">
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <h1 class="text-center text-white fw-bold my-4"
+        style="text-shadow: 0 4px 9px rgba(0,0,0,0.9);">
+        {{ block('title') }}
+    </h1>
+
+    {% block main %}{% endblock %}
+</main>
+
+{{ include('chatbot/chatbot.html.twig') }}
+
+<footer class="text-center p-3 bg-dark bg-opacity-25 mt-auto">
+    <p class="mb-1 text-white">
+        Buddy System – © {{ "now"|date("Y") }}
+    </p>
+
+    <div class="small">
+        <a href="{{ path('app_cgu') }}" class="text-white text-decoration-none mx-2">
+            CGU
+        </a>
+        |
+        <a href="{{ path('app_mentionlegal') }}" class="text-white text-decoration-none mx-2">
+            Mentions légales
+        </a>
+        |
+        <a href="{{ path('app_privacy') }}" class="text-white text-decoration-none mx-2">
+            Politique de confidentialité
+        </a>
+    </div>
+</footer>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+</body>
+</html>

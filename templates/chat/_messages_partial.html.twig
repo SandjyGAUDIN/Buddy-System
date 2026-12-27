@@ -1,0 +1,8 @@
+{% for message in messages %}
+    {% set isLastConversationMessage = message.id == lastMessage.id %}
+    {{ include('chat/_message.html.twig', {
+        message: message,
+        isMine: message.author == currentUser,
+        isLastConversationMessage: isLastConversationMessage,
+    }) }}
+{% endfor %}

@@ -1,0 +1,78 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block main %}
+    <div class="d-flex justify-content-center align-items-center" style="min-height: 40vh; padding: 2rem;">
+        <div class="bg-white bg-opacity-90 p-5 p-md-6 rounded-4 shadow-lg" style="max-width: 1200px; width: 100%;">
+
+            {% if app.user %}
+                <div class="d-flex flex-column align-items-center justify-content-center mt-5">
+
+                    <!-- Avatar -->
+                    {% if app.user.avatar %}
+                        {{ include('profil/_avatar.html.twig', {
+                            user: app.user,
+                            size: 120,
+                        }) }}
+                    {% else %}
+                        <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center mb-3"
+                             style="width: 120px; height: 120px;">
+                            <span class="fs-3 text-white">{{ app.user.login[0]|upper }}</span>
+                        </div>
+                    {% endif %}
+
+                    <!-- Login -->
+                    <h3 class="mb-3 text-center">Vous êtes connecté en tant que <strong>{{ app.user.login }}</strong></h3>
+
+                    <!-- Boutons -->
+                    <div class="d-flex gap-3">
+                        <a href="{{ path('app_profil') }}" class="btn btn-primary btn-lg">
+                            Consulter mon profil
+                        </a>
+                        <a href="{{ path('app_logout') }}" class="btn btn-danger btn-lg">
+                            Déconnexion
+                        </a>
+                    </div>
+
+                </div>
+            {% else %}
+                {% if error %}
+                    <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                {% endif %}
+
+                <form method="post">
+                    <div class="mb-4">
+                        <label for="username" class="form-label fw-semibold">Email</label>
+                        <input type="email" value="{{ last_username }}" name="_username" id="username"
+                               class="form-control form-control-lg" autocomplete="email" required autofocus>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="password" class="form-label fw-semibold">Mot de passe</label>
+                        <input type="password" name="_password" id="password" class="form-control form-control-lg"
+                               autocomplete="current-password" required>
+                    </div>
+
+                    <input type="hidden" name="_csrf_token" data-controller="csrf-protection"
+                           value="{{ csrf_token('authenticate') }}">
+
+                    <div class="form-check mb-4">
+                        <input type="checkbox" class="form-check-input" name="_remember_me" id="_remember_me">
+                        <label class="form-check-label" for="_remember_me">Se souvenir de moi</label>
+                    </div>
+
+                    <button class="btn btn-primary w-100 py-3 fs-5" type="submit">Se connecter</button>
+
+                    <div class="text-center mt-3">
+                        <span class="text-muted">Vous n'en avez pas encore ?</span>
+                        <a href="{{ path('app_register') }}" class="fw-semibold text-decoration-none ms-1">
+                            Créer un compte
+                        </a>
+                    </div>
+                </form>
+            {% endif %}
+
+        </div>
+    </div>
+{% endblock %}

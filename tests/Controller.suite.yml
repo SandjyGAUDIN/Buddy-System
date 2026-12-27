@@ -1,0 +1,15 @@
+actor: ControllerTester
+suite_namespace: App\Tests\Controller
+modules:
+    enabled:
+        - Symfony:
+              app_path: 'src'
+              environment: 'test'
+        - REST:
+              depends: Symfony
+        - Asserts:
+        - Doctrine:
+              depends: Symfony
+              cleanup: true
+        - \App\Tests\Support\Helper\EntityManagerReset:
+              depends: Symfony

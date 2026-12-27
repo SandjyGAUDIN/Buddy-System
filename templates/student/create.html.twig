@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ page_title|default('Création d\'un nouvel utilisateur') }}
+{% endblock %}
+
+{% block main %}
+    {{ include('security/_register.html.twig', {
+        form: form,
+        submit_label: submit_label|default('Ajouter'),
+        page_title: page_title|default('Création d\'un nouvel utilisateur'),
+        with_context: false,
+    }) }}
+{% endblock %}

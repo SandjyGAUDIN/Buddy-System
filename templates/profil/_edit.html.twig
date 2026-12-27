@@ -1,0 +1,68 @@
+<div class="modal fade" id="{{ modal_id|default('editProfileModal') }}" tabindex="-1" aria-labelledby="{{ modal_id|default('editProfileModal') }}Label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form method="POST" action="{{ form_action|default('#') }}" enctype="multipart/form-data">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="{{ modal_id|default('editProfileModal') }}Label">
+                        {{ modal_title|default('Modifier le profil') }}
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label for="login-{{ user.id }}" class="form-label">Login</label>
+                        <input type="text" class="form-control" id="login-{{ user.id }}" name="login" value="{{ user.login }}">
+                    </div>
+
+                    {% if user.getType() != 'Famille' %}
+                        <div class="mb-3">
+                            <label for="nomEtud-{{ user.id }}" class="form-label">Nom</label>
+                            <input type="text" class="form-control" id="nomEtud-{{ user.id }}" name="nomEtud" value="{{ user.nomEtud }}">
+                        </div>
+                        <div class="mb-3">
+                            <label for="pnomEtud-{{ user.id }}" class="form-label">Prénom</label>
+                            <input type="text" class="form-control" id="pnomEtud-{{ user.id }}" name="pnomEtud" value="{{ user.pnomEtud }}">
+                        </div>
+                        <div class="mb-3">
+                            <label for="sexe-{{ user.id }}" class="form-label">Sexe</label>
+                            <select class="form-select" id="sexe-{{ user.id }}" name="sexe">
+                                <option value="H" {% if user.sexe == 'H' %}selected{% endif %}>Homme</option>
+                                <option value="F" {% if user.sexe == 'F' %}selected{% endif %}>Femme</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="formation-{{ user.id }}" class="form-label">Formation</label>
+                            <input type="text" class="form-control" id="formation-{{ user.id }}" name="formation" value="{{ user.formation }}">
+                        </div>
+                        <div class="mb-3">
+                            <label for="descEtud-{{ user.id }}" class="form-label">Description</label>
+                            <textarea class="form-control" id="descEtud-{{ user.id }}" name="descEtud" rows="3">{{ user.descEtud }}</textarea>
+                        </div>
+                    {% else %}
+                        <div class="mb-3">
+                            <label for="nomFamille-{{ user.id }}" class="form-label">Nom de la famille</label>
+                            <input type="text" class="form-control" id="nomFamille-{{ user.id }}" name="nomFamille" value="{{ user.nomFamille }}">
+                        </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label for="avatar-{{ user.id }}" class="form-label">Avatar</label>
+                        <input type="file" class="form-control" id="avatar-{{ user.id }}" name="avatar" accept="image/*">
+                        {% if user.avatar %}
+                            {{ include('profil/_avatar.html.twig', {
+                                user: user,
+                                size: 100,
+                            }) }}
+                        {% endif %}
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" class="btn btn-primary">{{ submit_label|default('Enregistrer') }}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

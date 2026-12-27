@@ -1,0 +1,194 @@
+<div class="container-xxl py-5">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <div class="card shadow-lg border-0 rounded-4 mx-auto"
+                 style="max-width: 1200px;"
+                 data-controller="registration">
+
+                <div class="card-body p-4 p-md-5">
+
+                    {{ form_start(form, {attr: {novalidate: 'novalidate',
+                                                'data-turbo': 'false'}}) }}
+
+                    {# ================= TYPE UTILISATEUR ================= #}
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Type d’utilisateur</label>
+                        {% for choice in form.typeUtilisateur %}
+                            <div class="form-check">
+                                {{ form_widget(choice, {
+                                    attr: {
+                                        class: 'form-check-input',
+                                        'data-registration-target': 'typeUtilisateur',
+                                        'data-action': 'change->registration#toggle',
+                                    },
+                                }) }}
+                                {{ form_label(choice, null, {label_attr: {class: 'form-check-label'}}) }}
+                            </div>
+                        {% endfor %}
+                        {{ form_errors(form.typeUtilisateur) }}
+                    </div>
+
+                    {# ================= TYPE ÉTUDIANT ================= #}
+                    <div class="mb-4" data-registration-target="etudiantType">
+                        <label class="form-label fw-semibold">Type d’étudiant</label>
+                        {% for choice in form.typeEtudiant %}
+                            <div class="form-check">
+                                {{ form_widget(choice, {
+                                    attr: {
+                                        class: 'form-check-input',
+                                        'data-action': 'change->registration#toggle',
+                                    },
+                                }) }}
+                                {{ form_label(choice, null, {label_attr: {class: 'form-check-label'}}) }}
+                            </div>
+                        {% endfor %}
+                        {{ form_errors(form.typeEtudiant) }}
+                    </div>
+
+                    <hr class="my-4">
+
+                    {# ================= IDENTIFIANTS ================= #}
+                    <div class="mb-4">
+                        {{ form_label(form.login, 'Identifiant') }}
+                        {{ form_widget(form.login, {
+                            attr: {class: 'form-control'},
+                        }) }}
+                        {{ form_errors(form.login) }}
+                    </div>
+
+                    <div class="mb-4">
+                        {{ form_label(form.email, 'Adresse email') }}
+                        {{ form_widget(form.email, {
+                            attr: {class: 'form-control'},
+                        }) }}
+                        {{ form_errors(form.email) }}
+                    </div>
+
+                    <div class="mb-4">
+                        {{ form_label(form.plainPassword, 'Mot de passe') }}
+                        {{ form_widget(form.plainPassword, {
+                            attr: {class: 'form-control'},
+                        }) }}
+                        {{ form_errors(form.plainPassword) }}
+                    </div>
+
+                    {# ================= FAMILLE ================= #}
+                    <div data-registration-target="familleFields" class="mb-4">
+                        {{ form_label(form.nomFamille, 'Nom de la famille') }}
+                        {{ form_widget(form.nomFamille, {
+                            attr: {
+                                class: 'form-control',
+                                required: true,
+                                'data-registration-field': 'famille',
+                            },
+                        }) }}
+                        {{ form_errors(form.nomFamille) }}
+                    </div>
+
+                    {# ================= ÉTUDIANT ================= #}
+                    <div data-registration-target="etudiantFields" class="row g-3 mb-4">
+
+                        <div class="col-md-6">
+                            {{ form_label(form.nomEtud, 'Nom') }}
+                            {{ form_widget(form.nomEtud, {
+                                attr: {
+                                    class: 'form-control',
+                                    required: true,
+                                    'data-registration-field': 'etudiant',
+                                },
+                            }) }}
+                            {{ form_errors(form.nomEtud) }}
+                        </div>
+
+                        <div class="col-md-6">
+                            {{ form_label(form.pnomEtud, 'Prénom') }}
+                            {{ form_widget(form.pnomEtud, {
+                                attr: {
+                                    class: 'form-control',
+                                    required: true,
+                                    'data-registration-field': 'etudiant',
+                                },
+                            }) }}
+                            {{ form_errors(form.pnomEtud) }}
+                        </div>
+
+                        <div class="col-md-6">
+                            {{ form_label(form.sexe, 'Sexe') }}
+                            {{ form_widget(form.sexe, {
+                                attr: {
+                                    class: 'form-select',
+                                    required: true,
+                                    'data-registration-field': 'etudiant',
+                                },
+                            }) }}
+                            {{ form_errors(form.sexe) }}
+                        </div>
+
+                        <div class="col-md-6">
+                            {{ form_label(form.dateNais, 'Date de naissance') }}
+                            {{ form_widget(form.dateNais, {
+                                attr: {
+                                    class: 'form-control',
+                                    required: true,
+                                    'data-registration-field': 'etudiant',
+                                },
+                            }) }}
+                            {{ form_errors(form.dateNais) }}
+                        </div>
+
+                        <div class="col-md-6">
+                            {{ form_label(form.formation, 'Formation') }}
+                            {{ form_widget(form.formation, {
+                                attr: {
+                                    class: 'form-control',
+                                    required: true,
+                                    'data-registration-field': 'etudiant',
+                                    maxlength: 4,
+                                },
+                            }) }}
+                            {{ form_errors(form.formation) }}
+                        </div>
+
+                        <div data-registration-target="paysField" class="col-md-6">
+                            {{ form_label(form.pays, 'Pays') }}
+                            {{ form_widget(form.pays, {
+                                attr: {
+                                    class: 'form-select',
+                                    required: true,
+                                    'data-registration-field': 'international',
+                                },
+                            }) }}
+                            {{ form_errors(form.pays) }}
+                        </div>
+
+                    </div>
+
+                    <div class="form-check mt-3 mb-4">
+                        {{ form_widget(form.acceptCgu, {
+                            attr: { class: 'form-check-input' }
+                        }) }}
+
+                        <label class="form-check-label small">
+                            J’accepte les
+                            <a href="{{ path('app_cgu') }}" target="_blank">
+                                Conditions Générales d’Utilisation
+                            </a>
+                            et la
+                            <a href="{{ path('app_privacy') }}" target="_blank">
+                                Politique de confidentialité
+                            </a>
+                        </label>
+
+                        {{ form_errors(form.acceptCgu) }}
+                    </div>
+
+
+                    <button class="btn btn-primary w-100 py-3 fs-5" type="submit">{{ submit_label|default('S’inscrire') }}</button>
+
+                    {{ form_end(form) }}
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

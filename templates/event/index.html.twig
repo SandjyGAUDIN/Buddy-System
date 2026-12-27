@@ -1,0 +1,81 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Événements{% endblock %}
+
+{% block main %}
+    <div class="container-fluid px-4 px-xxl-6 my-5">
+        <div class="mb-5">
+            {% if user is defined and user is not null and user.getType() == 'Famille' %}
+                <a href="{{ path('app_events_new') }}" class="btn btn-primary btn-lg mt-3">
+                    ✚ Planifier un événement
+                </a>
+            {% endif %}
+        </div>
+
+        {% if events is empty %}
+            <div class="alert alert-info text-center fs-5">
+                Aucun événement planifié pour le moment.
+            </div>
+        {% else %}
+            <div class="d-flex flex-column gap-4">
+                {% for event in events %}
+                    <div class="card shadow border-0">
+
+                        <div class="card-body px-5 py-4">
+                            <h4 class="fw-bold mb-4">
+                                Événement de la famille {{ event.famille.nomFamille }}
+                            </h4>
+
+                            <div class="mb-3">
+                                <div class="text-muted fw-semibold mb-1">
+                                    📍 Adresse
+                                </div>
+                                <div>
+                                    {{ event.adrEv }}, {{ event.cpEv }} {{ event.villeEv }}
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="text-muted fw-semibold mb-1">
+                                    📝 Description
+                                </div>
+                                <div class="text-secondary">
+                                    {{ event.descEv }}
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="text-muted fw-semibold mb-1">
+                                    🕒 Date et heure
+                                </div>
+                                <div>
+                                    {{ event.dateEv|date('d/m/Y à H:i') }}
+                                </div>
+                            </div>
+
+                            {% if user is defined and user is not null and event.famille == user %}
+                                <div class="pt-3 border-top d-flex flex-column gap-2">
+                                    <a href="{{ path('app_event_edit', {id: event.id}) }}"
+                                       class="btn btn-outline-warning">
+                                        ✏️ Modifier l’événement
+                                    </a>
+
+                                    <form method="POST"
+                                          action="{{ path('app_event_delete', {id: event.id}) }}"
+                                          onsubmit="return confirm('Voulez-vous vraiment supprimer cet événement ?');">
+                                        <input type="hidden" name="_token"
+                                               value="{{ csrf_token('delete' ~ event.id) }}">
+                                        <button class="btn btn-outline-danger w-100">
+                                            🗑️ Supprimer l’événement
+                                        </button>
+                                    </form>
+                                </div>
+                            {% endif %}
+
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

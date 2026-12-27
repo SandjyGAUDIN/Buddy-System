@@ -1,0 +1,38 @@
+{# templates/admin/index.html.twig #}
+
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}
+    <h1 class="mb-4">Statistiques</h1>
+{% endblock %}
+
+{% block main %}
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+        {% set cards = [
+            {title: 'Étudiants internationaux', count: internationalCount, icon: 'fas fa-globe', bg: 'bg-primary'},
+            {title: 'Étudiants locaux', count: localCount, icon: 'fas fa-user-graduate', bg: 'bg-success'},
+            {title: 'Messages', count: messageCount, icon: 'fas fa-envelope', bg: 'bg-warning text-dark'},
+            {title: 'Événements', count: evenementCount, icon: 'fas fa-calendar-alt', bg: 'bg-danger'},
+            {title: 'Sorties', count: sortieCount|default(0), icon: 'fas fa-map-marked-alt', bg: 'bg-info'},
+            {title: 'Séjours', count: sejourCount|default(0), icon: 'fas fa-suitcase-rolling', bg: 'bg-secondary'},
+            {title: 'Familles', count: familleCount|default(0), icon: 'fas fa-house-user', bg: 'bg-dark'},
+            {title: 'Hobbies', count: hobbyCount|default(0), icon: 'fas fa-heart', bg: 'bg-warning text-dark'},
+        ] %}
+
+        {% for card in cards %}
+            <div class="col">
+                <div class="card text-white shadow h-100 text-center p-4 border-0"
+                     style="background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(0,0,0,0.2));
+                            transition: transform 0.3s, box-shadow 0.3s;">
+                    <div class="{{ card.bg }} rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                         style="width: 70px; height: 70px; font-size: 1.8rem;">
+                        <i class="{{ card.icon }}"></i>
+                    </div>
+                    <h5 class="card-title mb-2">{{ card.title }}</h5>
+                    <p class="display-6 mb-0">{{ card.count }}</p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

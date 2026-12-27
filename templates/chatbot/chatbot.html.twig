@@ -1,0 +1,83 @@
+<div
+    class="position-fixed end-0 m-3"
+    style="z-index:1050; width:300px; bottom:30px;"
+    data-controller="chatbot"
+>
+    <div class="card shadow">
+
+        <div
+            class="card-header bg-dark text-white text-center"
+            role="button"
+            data-action="click->chatbot#toggle"
+        >
+            💬 Assistant
+        </div>
+
+        <div data-chatbot-target="body" class="d-none">
+
+            {# Suggestions des questions possibles à poser #}
+            <div
+                data-chatbot-target="suggestions"
+                class="card-body border-bottom"
+            >
+                <p class="fw-bold mb-2">Questions possibles :</p>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <button
+                        type="button"
+                        class="btn btn-sm btn-outline-primary"
+                        data-action="click->chatbot#selectSuggestion"
+                        data-question="Où trouver les membres ?"
+                    >
+                        Où trouver les membres ?
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-sm btn-outline-primary"
+                        data-action="click->chatbot#selectSuggestion"
+                        data-question="Comment devenir buddy ?"
+                    >
+                        Comment devenir buddy ?
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-sm btn-outline-primary"
+                        data-action="click->chatbot#selectSuggestion"
+                        data-question="Comment contacter l’équipe ?"
+                    >
+                        Comment contacter l’équipe ?
+                    </button>
+                </div>
+            </div>
+
+            {# Messages #}
+            <div
+                data-chatbot-target="messages"
+                class="card-body overflow-auto"
+                style="height:260px"
+            ></div>
+
+            {# Input #}
+            <div class="card-footer p-2">
+                <div class="input-group">
+                    <input
+                        type="text"
+                        class="form-control"
+                        placeholder="Posez votre question..."
+                        data-chatbot-target="input"
+                        data-action="keydown.enter->chatbot#send"
+                    >
+                    <button
+                        class="btn btn-success"
+                        data-action="click->chatbot#send"
+                    >
+                        ➤
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

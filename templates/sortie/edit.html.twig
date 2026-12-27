@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier la sortie{% endblock %}
+
+{% block main %}
+    {{ include('sortie/_form.html.twig', {
+        title: 'Modifier la sortie',
+        button_label: 'Mettre à jour',
+    }) }}
+{% endblock %}

@@ -1,0 +1,80 @@
+<div class="modal fade" id="editHobbiesModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content border-0 rounded-5 shadow-lg animate__animated animate__fadeInDown">
+
+            <!-- Header -->
+            <div class="modal-header bg-gradient-to-r from-primary to-indigo text-white rounded-top-5 border-0">
+                <h5 class="modal-title d-flex align-items-center fs-3">
+                    <i class="bi bi-stars-fill me-3"></i>
+                    Mes hobbies
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            {{ form_start(form, { action: path('app_profil_hobbies'), method: 'POST' }) }}
+
+            <!-- Body -->
+            <div class="modal-body p-5 bg-light">
+                <div class="card border-0 shadow-sm rounded-4 p-5">
+                    <div class="row g-4">
+                        {% for hobby in form.hobbies %}
+                            <div class="col-12 col-md-4 d-flex align-items-center">
+                                <div class="form-check form-check-lg w-100">
+                                    {{ form_widget(hobby, { attr: { class: 'form-check-input form-check-input-lg me-3' } }) }}
+                                    {{ form_label(hobby, null, { label_attr: { class: 'form-check-label fs-5' } }) }}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    {{ form_rest(form) }}
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer justify-content-end bg-light border-0 pt-3">
+                <button class="btn btn-outline-secondary rounded-pill me-2 py-2 px-4 fs-5" type="button" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle me-2"></i>Annuler
+                </button>
+                <button type="submit" class="btn btn-gradient-success rounded-pill py-2 px-5 fs-5">
+                    <i class="bi bi-check-circle me-2"></i>Enregistrer
+                </button>
+            </div>
+
+            {{ form_end(form, {'render_rest': false}) }}
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-gradient-to-r {
+        background: linear-gradient(90deg, #4f46e5, #3b82f6);
+    }
+
+    .btn-gradient-success {
+        background: linear-gradient(90deg, #10b981, #06b6d4);
+        color: white;
+        transition: all 0.3s;
+        font-weight: 500;
+    }
+
+    .btn-gradient-success:hover {
+        background: linear-gradient(90deg, #06b6d4, #10b981);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .animate__animated { --animate-duration: 0.5s; }
+
+    .form-check-input:checked {
+        background-color: #10b981;
+        border-color: #10b981;
+    }
+
+    .form-check-input-lg {
+        width: 1.5em;
+        height: 1.5em;
+    }
+
+    .form-check-label {
+        line-height: 1.5;
+    }
+</style>

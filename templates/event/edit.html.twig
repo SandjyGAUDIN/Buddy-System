@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier l'événement{% endblock %}
+
+{% block main %}
+    {{ include('event/_form.html.twig', {
+        title: 'Modifier l’événement',
+        button_label: 'Mettre à jour l’événement',
+    }) }}
+{% endblock %}

@@ -1,0 +1,11 @@
+{# profil/_avatar.html.twig #}
+
+{% set size = size|default(160) %}
+{% set class = class|default('') %}
+{% set border = border is defined ? border : true %}
+
+<img src="{{ asset('uploads/avatars/' ~ (user.avatar ?? 'default.png')) }}"
+     alt="Avatar de {{ user.getType() == 'Famille' ? user.nomFamille : user.login }}"
+     class="rounded-circle {{ border ? 'border border-3 border-primary shadow' : '' }} {{ class }}"
+     style="width: {{ size }}px; height: {{ size }}px; object-fit: cover;"
+     onerror="this.src='{{ asset('uploads/avatars/default.png') }}'">

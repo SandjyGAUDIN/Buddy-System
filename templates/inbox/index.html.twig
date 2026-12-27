@@ -1,0 +1,91 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Messagerie{% endblock %}
+
+{% block main %}
+    <div class="container my-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-success border-0 fw-semibold">
+                💬 Mes conversations
+            </div>
+
+            <div class="list-group list-group-flush">
+
+                {% for conversation in conversations %}
+
+                    {% if conversation.isGroup %}
+                        {% set title = conversation.name %}
+                    {% else %}
+                        {% set other = conversation.participants|filter(u => u != currentUser)|first %}
+                    {% endif %}
+
+                    <div class="list-group-item list-group-item-action p-3">
+                        <div class="d-flex align-items-start justify-content-between">
+
+                            <a href="{{ path('app_chat', {id: conversation.id}) }}"
+                               class="d-flex text-decoration-none text-dark flex-grow-1">
+
+                                <div class="me-3 d-flex align-items-end">
+                                    {{ include('profil/_avatar.html.twig', {
+                                        user: other,
+                                        size: 45,
+                                        border: false,
+                                    }) }}
+                                </div>
+
+                                <!-- Content -->
+                                <div class="flex-grow-1">
+                                    <!-- Pseudo -->
+                                    <div class="fw-semibold d-flex align-items-center gap-2">
+                                        {{ other.login }}
+                                        {% if conversation.pinned %}
+                                            <span class="badge bg-warning text-dark">📌</span>
+                                        {% endif %}
+                                    </div>
+
+                                    <!-- Type -->
+                                    <small class="text-muted d-block">
+                                        {{ other.getType() }}
+                                    </small>
+
+                                    <!-- Dernier message -->
+                                    {% if conversation.lastMessage %}
+                                        <div class="text-muted small text-truncate mt-1">
+                                            <strong>{{ conversation.lastMessage.author.login }}</strong> :
+                                            {{ conversation.lastMessage.contenu }}
+                                        </div>
+                                    {% else %}
+                                        <div class="text-muted small fst-italic mt-1">
+                                            Aucun message
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </a>
+
+                            <!-- Colonne droite -->
+                            <div class="ms-3 text-end">
+                                {% if conversation.lastMessageAt %}
+                                    <div class="small text-muted text-nowrap mb-2">
+                                        {{ conversation.lastMessageAt|date('H:i') }}
+                                    </div>
+                                {% endif %}
+
+                                <form method="post"
+                                      action="{{ path('conversation_toggle_pin', {id: conversation.id}) }}">
+                                    <button class="btn btn-sm btn-outline-secondary" title="Épingler / Désépingler">📌</button>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+
+                {% else %}
+                    <div class="list-group-item text-center text-muted py-5">
+                        Aucune conversation
+                    </div>
+                {% endfor %}
+
+            </div>
+        </div>
+    </div>
+{% endblock %}

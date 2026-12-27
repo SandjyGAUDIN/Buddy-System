@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Planifier un événement{% endblock %}
+
+{% block main %}
+    {{ include('event/_form.html.twig', {
+        title: 'Planifier un événement',
+        button_label: 'Créer l’événement',
+    }) }}
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Page d'accueil{% endblock %}
+
+{% block main %}
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+
+                <div class="bg-white p-5 rounded shadow">
+
+                    <div class="text-center mb-4">
+                        <p>
+                            Vous arrivez à Reims pour vos études ? Vous souhaitez rencontrer des étudiants du
+                            monde entier ou découvrir de nouvelles cultures sans quitter la ville ?
+                            Le <strong>Buddy System</strong> est une plateforme d’échanges et de rencontres entre
+                            étudiants internationaux, étudiants locaux et familles rémoises.
+                        </p>
+
+                        <p class="mt-3">
+                            Grâce à ce système, chacun peut :
+                        </p>
+                    </div>
+
+                    <ul class="mx-auto" style="max-width: 500px;">
+                        <li>Créer son profil et se présenter à la communauté ;</li>
+                        <li>Mise en relation avec un « buddy » pour faciliter son intégration ;</li>
+                        <li>Participer à des activités culturelles et linguistiques ;</li>
+                        <li>Discuter et échanger via une messagerie intégrée ;</li>
+                        <li>Découvrir Reims à travers le regard de ses habitants.</li>
+                    </ul>
+
+                    <p class="text-center mt-4">
+                        Rejoignez une communauté ouverte, bienveillante et multiculturelle.<br>
+                        Ensemble, rendons chaque arrivée plus humaine et chaque rencontre plus enrichissante.
+                    </p>
+
+                    <div class="text-center">
+                        <a href="{{ path('app_contact') }}" class="btn btn-dark mt-3 px-4">
+                            Nous contacter
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <h2 class="text-center text-white fw-bold my-4"
+                style="text-shadow: 0 2px 8px rgba(0,0,0,0.8);">
+                Pour utiliser le Buddy System ?
+            </h2>
+
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">
+                            Créez des liens internationaux
+                        </h5>
+                        <p class="card-text">
+                            Faites connaissance avec des étudiants venus des quatre coins du monde
+                            et partagez vos passions, vos langues et vos cultures.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">
+                            Messagerie simple et intuitive
+                        </h5>
+                        <p class="card-text">
+                            Discutez librement avec vos buddies, échangez des conseils,
+                            planifiez des sorties ou partagez simplement votre quotidien.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">
+                            Événements et sorties
+                        </h5>
+                        <p class="card-text">
+                            Participez à des activités organisées par la communauté ou
+                            créez vos propres événements pour faire vivre le réseau.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col">
+                <div class="p-5 text-center text-white rounded shadow"
+                     style="background: linear-gradient(135deg, #111, #000);">
+                    <h2 class="fw-bold">
+                        Prêt à rejoindre l’aventure ?
+                    </h2>
+                    <p class="mt-2">
+                        Inscrivez-vous dès maintenant, complétez votre profil et trouvez votre futur buddy !
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

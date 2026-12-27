@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ student.nomEtud }} {{ student.pnometud }}
+{% endblock %}
+
+{% block main %}
+    <div class="container my-5">
+
+        <!-- Profil -->
+        <div class="mb-4">
+            {{ include('profil/_profil.html.twig', {user: student}) }}
+        </div>
+
+        <!-- Actions -->
+        <div class="d-flex flex-column flex-md-row align-items-center justify-content-center gap-3">
+
+            <!-- Message -->
+            <a href="{{ path('app_conversation_start', {id: student.id}) }}"
+               class="btn btn-success px-4 shadow-sm">
+                💬 Envoyer un message
+            </a>
+
+            <!-- Supervision -->
+            {% if app.user and app.user.getType() == 'Local' and student.getType() == 'International' %}
+                {% if student.etudSuperviseur is null %}
+                    <a href="{{ path('app_student_supervise', {id: student.id}) }}" class="btn btn-success px-4">
+                        Commencer à parrainer
+                    </a>
+
+                {% elseif student.etudSuperviseur.id == app.user.id %}
+                    <a href="{{ path('app_student_unsupervise', {id: student.id}) }}" class="btn btn-warning px-4">
+                        Arrêter de parrainer
+                    </a>
+
+                    <div class="alert alert-info mb-0 px-4 py-2 text-center">
+                        Étudiant supervisé par <strong>vous</strong>
+                    </div>
+
+                {% else %}
+                    <div class="alert alert-info mb-0 px-4 py-2 text-center">
+                        Étudiant supervisé par
+                        <strong>
+                            {{ student.etudSuperviseur.nomEtud }}
+                            {{ student.etudSuperviseur.pnomEtud }}
+                        </strong>
+                    </div>
+                {% endif %}
+
+            {% endif %}
+
+        </div>
+
+    </div>
+{% endblock %}

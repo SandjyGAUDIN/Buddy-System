@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ page_title|default('Inscription') }}
+{% endblock %}
+
+{% block main %}
+    {{ include('security/_register.html.twig', {
+        form: form,
+        submit_label: submit_label|default('S\'inscrire'),
+        page_title: page_title|default('Inscription'),
+        with_context: false,
+    }) }}
+{% endblock %}

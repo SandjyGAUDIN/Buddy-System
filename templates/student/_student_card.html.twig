@@ -1,0 +1,82 @@
+<div class="col-12 col-md-6 col-lg-4">
+    <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden text-center transition-hover">
+
+        {# Lien vers la page de l'étudiant (avatar + nom) #}
+        <a href="{{ path('app_student_id', {id: student.id}) }}" class="text-decoration-none">
+            <div class="position-relative pt-4">
+                {{ include('profil/_avatar.html.twig', {
+                    user: student,
+                    size: 100,
+                    class: 'shadow mb-3',
+                }) }}
+            </div>
+
+            <div class="card-body d-flex flex-column align-items-center">
+                <h5 class="card-title text-dark fw-bold mb-1">{{ student.nomEtud|upper }}</h5>
+                <p class="card-subtitle mb-2 text-muted fst-italic">{{ student.pnomEtud }}</p>
+
+                {% if student.formation %}
+                    <span class="badge bg-info text-dark fw-semibold mb-2">{{ student.formation }}</span>
+                {% endif %}
+            </div>
+        </a>
+
+        {# Initialisation de showParrain #}
+        {% set showParrain = false %}
+        {% if app.user and app.user.getType() == 'Local' and student.getType() == 'International' and student.etudSuperviseur is null %}
+            {% set showParrain = true %}
+        {% endif %}
+
+        {# Boutons Modifier, Parrainer et Supprimer #}
+        <div class="card-body d-flex gap-2 justify-content-center mt-3">
+
+            {% if is_granted('ROLE_ADMIN') %}
+                <button type="button"
+                        class="btn btn-outline-primary btn-sm flex-fill"
+                        data-bs-toggle="modal"
+                        data-bs-target="#editProfileModal-{{ student.id }}">
+                    Modifier
+                </button>
+            {% endif %}
+
+            {% if showParrain %}
+                <a href="{{ path('app_student_supervise', {id: student.id}) }}"
+                   class="btn btn-outline-success btn-sm flex-fill">
+                    Parrainer
+                </a>
+            {% endif %}
+
+            {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('app_admin_student_delete', {id: student.id}) }}"
+                   class="btn btn-outline-danger btn-sm flex-fill">
+                    Supprimer
+                </a>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+{# Modale pour modifier l'étudiant #}
+{{ include('profil/_edit.html.twig', {
+    user: student,
+    form_action: path('app_admin_student_update', {id: student.id}),
+    submit_label: 'Modifier',
+    modal_id: 'editProfileModal-' ~ student.id,
+}, false) }}
+
+<style>
+    .transition-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 .75rem 1.5rem rgba(0,0,0,.15) !important;
+        transition: transform .3s, box-shadow .3s;
+    }
+
+    .card img {
+        transition: transform .3s;
+    }
+
+    .card img:hover {
+        transform: scale(1.1);
+    }
+</style>

@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Erreur 404 - Page Introuvable{% endblock %}
+
+{% block main %}
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="p-5 text-center text-light" style="background-color: #323539; border-radius: 10px; max-width: 900px;">
+                <h1 class="fw-bold" style="font-size: 12rem;">404</h1>
+                <h2 class="mb-4 fs-2">Oups ! La page que vous cherchez n'existe pas.</h2>
+                <p class="mb-4 fs-5">Il se peut que le lien soit incorrect ou que la page ait été déplacée.</p>
+                <a href="{{ path('app_home') }}" class="btn btn-primary btn-lg">Retour à l'accueil</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

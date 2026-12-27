@@ -1,0 +1,9 @@
+h1.title {
+    font-variant: small-caps;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+h1.title {
+    margin-bottom: 1rem;
+}

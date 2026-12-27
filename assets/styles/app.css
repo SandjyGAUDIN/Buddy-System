@@ -1,0 +1,38 @@
+body {
+    height: 100%;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.logo {
+    height:80px;
+    width: auto;
+}
+
+#myVideo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.status-read {
+    color: #2ecc71;
+    font-weight: 500;
+    font-size: 0.75rem;
+    text-opacity: 0.8;
+    font-style: italic;
+}
+
+footer a:hover {
+    text-decoration: underline;
+    opacity: 0.85;
+}
+
+.form-check-label a {
+    text-decoration: underline;
+}
+

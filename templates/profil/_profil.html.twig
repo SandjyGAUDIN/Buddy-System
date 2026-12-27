@@ -1,0 +1,147 @@
+<div class="container py-5 d-flex justify-content-center">
+    <div class="w-100 w-md-75 rounded-4 p-4 p-md-5 text-white shadow-lg"
+         style="background: linear-gradient(135deg, #1f2933, #111827);">
+
+        <!-- Avatar -->
+        <div class="d-flex justify-content-center mb-4">
+            {{ include('profil/_avatar.html.twig', {
+                user: user,
+                size: 160,
+            }) }}
+        </div>
+
+        <!-- Description étudiant -->
+        {% if user.getType() != 'Famille' and user.descEtud %}
+            <div class="text-center mb-5">
+                <blockquote class="blockquote text-light fst-italic">
+                    « {{ user.descEtud }} »
+                </blockquote>
+            </div>
+        {% endif %}
+
+        <div class="row g-4">
+
+            <!-- Informations générales -->
+            <div class="col-12 col-md-6">
+                <div class="card h-100 rounded-4 border-0 shadow-sm">
+                    <div class="card-header bg-primary text-white fw-bold">
+                        📋 Informations générales
+                    </div>
+                    <div class="card-body text-dark">
+                        <p><strong>Login :</strong> {{ user.login }}</p>
+                        <p><strong>Email :</strong> {{ user.email }}</p>
+                        <p><strong>Créé le :</strong> {{ user.dateCreation|date('d/m/Y') }}</p>
+                        <p>
+                            <strong>Type :</strong>
+                            {% if user.getType() == 'International' %}
+                                <span class="badge bg-info text-dark">Étudiant International</span>
+                            {% elseif user.getType() == 'Local' %}
+                                <span class="badge bg-success">Étudiant Local</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Famille</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profil -->
+            <div class="col-12 col-md-6">
+                <div class="card h-100 rounded-4 border-0 shadow-sm">
+                    <div class="card-header {% if user.getType() == 'Famille' %}bg-warning{% else %}bg-success{% endif %} text-white fw-bold">
+                        👤 Profil
+                    </div>
+                    <div class="card-body text-dark">
+                        {% if user.getType() == 'Famille' %}
+                            <p><strong>Nom :</strong> {{ user.nomFamille }}</p>
+                        {% else %}
+                            <p><strong>Nom :</strong> {{ user.nomEtud }}</p>
+                            <p><strong>Prénom :</strong> {{ user.pnomEtud }}</p>
+                            <p>
+                                <strong>Sexe :</strong>
+                                <span class="badge {{ user.sexe == 'H' ? 'bg-primary' : 'bg-danger' }}">
+                                    {{ user.sexe == 'H' ? 'Homme' : 'Femme' }}
+                                </span>
+                            </p>
+                            <p><strong>Date de naissance :</strong> {{ user.dateNais|date('d/m/Y') }}</p>
+                            <p><strong>Formation :</strong>
+                                <span class="badge bg-info text-dark">{{ user.formation }}</span>
+                            </p>
+
+                            {% if user.getType() == 'International' %}
+                                {% if user.pays %}
+                                    <p><strong>Pays :</strong> {{ user.pays.nomPays }}</p>
+                                {% endif %}
+                                {% if user.famille %}
+                                    <p><strong>Famille :</strong> {{ user.famille.nomFamille }}</p>
+                                {% endif %}
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loisirs & Langues -->
+            {% if user.getType() != 'Famille' %}
+                <div class="col-12">
+                    <div class="card rounded-4 border-0 shadow-sm">
+                        <div class="card-header bg-info text-white fw-bold">
+                            🌍 Loisirs & Langues
+                        </div>
+                        <div class="card-body text-dark">
+                            <p>
+                                <strong>Hobbies :</strong>
+                                {% if user.hobbies|length > 0 %}
+                                    {{ user.hobbies|map(h => h.nomHobby)|sort|join(', ') }}
+                                {% else %}
+                                    Aucun
+                                {% endif %}
+                            </p>
+
+                            <p>
+                                <strong>Langues :</strong>
+                                {% if user.languesParlees|length > 0 %}
+                                    {{ user.languesParlees|map(l => l.nom)|sort|join(', ') }}
+                                {% else %}
+                                    Aucune
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- Actions -->
+            {% if user is same as(app.user) %}
+                <div class="d-flex justify-content-center gap-4 mt-5 flex-wrap">
+
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <a class="btn btn-primary btn-lg px-4 rounded-pill shadow"
+                           href="{{ path('admin') }}">
+                            🛠️ Panel Admin
+                        </a>
+                    {% endif %}
+
+                    {% if user is same as(app.user) and user.getType() != 'Famille' %}
+                        <button class="btn btn-info btn-lg px-4 rounded-pill shadow" data-bs-toggle="modal" data-bs-target="#editHobbiesModal">
+                            🎯 Modifier mes hobbies
+                        </button>
+
+                        {{ render(controller('App\\Controller\\ProfilController::modifyHobbies')) }}
+                    {% endif %}
+
+                    <button class="btn btn-warning btn-lg px-4 rounded-pill shadow" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+                        ✏️ Modifier le profil
+                    </button>
+
+                    <a class="btn btn-danger btn-lg px-4 rounded-pill shadow"
+                       href="{{ path('app_logout') }}">
+                        🚪 Déconnexion
+                    </a>
+
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
